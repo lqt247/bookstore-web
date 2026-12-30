@@ -1,0 +1,15 @@
+# Test chạy bằng H2 trong bộ nhớ (chế độ giống MySQL), không cần cài MySQL.
+spring:
+  datasource:
+    url: jdbc:h2:mem:bookstore;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      # H2 báo cột TEXT là CLOB nên bước "validate" của Hibernate sẽ báo lệch kiểu. Test bỏ bước kiểm tra này;
+      # bản chạy thật với MySQL vẫn giữ validate (xem application.yml).
+      ddl-auto: none
+
+app:
+  ai:
+    enabled: false   # test backend không phụ thuộc dịch vụ AI

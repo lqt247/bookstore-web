@@ -1,0 +1,11 @@
+.env
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+uploads/
+
+# Cấu hình riêng của từng máy (mật khẩu, khóa API). Chỉ commit file .example
+application-local.yml
+src/main/resources/application-local.yml

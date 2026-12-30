@@ -1,0 +1,54 @@
+# ============================================================================
+#  CẤU HÌNH RIÊNG CỦA MÁY BẠN (mẫu)
+#  Cách dùng:
+#    1. Sao chép file này thành  application-local.yml  (cùng thư mục resources/)
+#    2. Điền giá trị thật vào các chỗ có chữ ĐIỀN
+#    3. Chạy backend bình thường (profile "local" được bật mặc định, không cần chọn gì trong IntelliJ)
+#  File application-local.yml đã nằm trong .gitignore nên KHÔNG bị đẩy lên GitHub.
+#  Chỉ cần ghi những mục muốn ghi đè; mục nào bỏ trống sẽ dùng giá trị mặc định ở application.yml.
+# ============================================================================
+spring:
+  # [1] MySQL (XAMPP: user root, mật khẩu để trống)
+  datasource:
+    url: jdbc:mysql://localhost:3306/bookstore?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&connectionTimeZone=Asia/Ho_Chi_Minh
+    username: root
+    password: ""            # ĐIỀN mật khẩu MySQL nếu có
+
+  # [2] Gửi email thật (OTP, thông báo đơn). Gmail: bật xác minh 2 bước rồi tạo "Mật khẩu ứng dụng"
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ""            # ĐIỀN địa chỉ Gmail
+    password: ""            # ĐIỀN mật khẩu ứng dụng (16 ký tự)
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+app:
+  jwt:
+    secret: "ĐIỀN-chuỗi-ngẫu-nhiên-dài-ít-nhất-32-ký-tự"
+  admin:
+    email: admin@bookstore.local
+    password: Admin1234     # nên đổi
+
+  mail:
+    enabled: false          # true để gửi email thật (cần điền spring.mail ở trên)
+    from: ""                # thường trùng spring.mail.username
+
+  # [3] Lưu ảnh bìa: local (thư mục uploads/) hoặc cloudinary
+  storage:
+    provider: local
+    cloudinary:             # đăng ký miễn phí tại https://cloudinary.com, lấy 3 giá trị ở Dashboard
+      cloud-name: ""        # ĐIỀN
+      api-key: ""           # ĐIỀN
+      api-secret: ""        # ĐIỀN (bí mật, không chia sẻ)
+
+  # [4] Thanh toán VNPay sandbox: đăng ký tại https://sandbox.vnpayment.vn
+  vnpay:
+    tmn-code: ""            # ĐIỀN
+    hash-secret: ""         # ĐIỀN
+
+  # [5] Dịch vụ AI tự huấn luyện (thư mục ai-service)
+  ai:
+    enabled: true
+    url: http://localhost:8000

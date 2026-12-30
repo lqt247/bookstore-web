@@ -1,0 +1,16 @@
+# Chạy MySQL cho môi trường phát triển:  docker compose up -d
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: bookstore-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bookstore
+      TZ: Asia/Ho_Chi_Minh
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - bookstore-data:/var/lib/mysql
+volumes:
+  bookstore-data:
