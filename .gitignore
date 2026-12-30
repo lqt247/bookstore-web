@@ -1,0 +1,17 @@
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+# Bí mật và cấu hình cục bộ
+.env
+.env.*
+!.env.example
+# Sản phẩm build
+node_modules/
+target/
+dist/
+__pycache__/
+.venv/
+*.zip
